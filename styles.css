@@ -1,0 +1,309 @@
+/* ────────────────────────────────────────────────────
+   MARIUS — Pesées du Fournil | styles.css
+   ──────────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --peach:        #F2A878;
+  --peach-light:  #FAE8D8;
+  --peach-border: rgba(242, 168, 120, 0.30);
+  --orange:       #E8621A;
+  --orange-deep:  #C44E0E;
+  --dark:         #3A1508;
+  --bg:           #FAF3E8;
+  --surface:      #FFFFFF;
+  --border:       #EDE0CE;
+  --text:         #2A1205;
+  --text-sec:     #7A5A3A;
+  --text-muted:   #B09070;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'Montserrat', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+/* ── Topbar ── */
+.topbar {
+  background: var(--peach-light);
+  border-bottom: 1px solid var(--peach-border);
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.brand-badge {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--peach); border: 2px solid var(--orange);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.brand-badge span {
+  font-family: 'Alfa Slab One', serif; font-size: 7px;
+  color: var(--dark); letter-spacing: 0.12em;
+}
+.brand-name { font-family: 'Alfa Slab One', serif; font-size: 20px; color: var(--dark); line-height: 1; }
+.brand-sub  { font-size: 8px; font-weight: 700; letter-spacing: 0.18em; color: var(--orange); text-transform: uppercase; margin-top: 3px; }
+.topbar-tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: var(--text-sec); }
+.btn-reset {
+  background: none; border: 1px solid var(--peach-border); border-radius: 8px;
+  padding: 6px 12px; font-size: 10px; font-weight: 700;
+  font-family: 'Montserrat', sans-serif; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--text-muted); cursor: pointer;
+}
+.btn-reset:hover { border-color: var(--peach); color: var(--text-sec); }
+
+/* ── Layout ── */
+.container { max-width: 740px; margin: 0 auto; padding: 28px 20px; }
+
+/* ── Step card ── */
+.step-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 24px 28px; margin-bottom: 16px;
+  box-shadow: 0 2px 10px rgba(58, 21, 8, 0.06);
+}
+.step-header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.step-num {
+  width: 32px; height: 32px; border-radius: 50%; background: var(--peach);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Alfa Slab One', serif; font-size: 15px; color: var(--dark); flex-shrink: 0;
+}
+.step-title { font-family: 'Alfa Slab One', serif; font-size: 17px; color: var(--text); }
+.section-label {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;
+}
+
+/* ── Search ── */
+.search-wrap { margin-bottom: 14px; }
+.search-input {
+  width: 100%; background: var(--bg); border: 1.5px solid var(--border);
+  border-radius: 9px; padding: 10px 16px; font-family: 'Montserrat', sans-serif;
+  font-size: 14px; font-weight: 500; color: var(--text); outline: none;
+}
+.search-input:focus { border-color: var(--peach); }
+.search-input::placeholder { color: var(--text-muted); }
+
+/* ── Recipe grid ── */
+.recipe-grid-wrap { max-height: 280px; overflow-y: auto; padding-right: 2px; }
+.recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+
+.recipe-card {
+  border: 1.5px solid var(--border); border-radius: 12px; padding: 16px 12px;
+  text-align: center; cursor: pointer; transition: background 0.15s, border-color 0.15s;
+  user-select: none;
+}
+.recipe-card:hover { background: var(--peach-light); }
+.recipe-card.selected { background: var(--peach-light); border-color: var(--peach); }
+.recipe-card.add-card {
+  border-style: dashed; border-color: var(--text-muted);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 96px;
+}
+.recipe-card.add-card:hover { background: var(--peach-light); border-color: var(--peach); }
+.recipe-icon  { font-size: 28px; margin-bottom: 8px; line-height: 1; }
+.recipe-name  { font-size: 11px; font-weight: 700; color: var(--text); line-height: 1.3; }
+.recipe-desc  { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 12px; color: var(--text-sec); margin-top: 4px; }
+.recipe-delete-btn {
+  margin-top: 8px; background: none; border: 1px solid var(--border);
+  border-radius: 6px; padding: 3px 8px; font-size: 10px; font-weight: 600;
+  font-family: 'Montserrat', sans-serif; color: var(--text-muted); cursor: pointer;
+}
+.recipe-delete-btn:hover { border-color: #E24B4A; color: #E24B4A; }
+.recipe-count { font-size: 10px; color: var(--text-muted); font-weight: 600; margin-top: 10px; text-align: right; }
+
+/* ── Mode toggle ── */
+.mode-toggle { display: flex; background: var(--peach-light); border-radius: 10px; padding: 4px; margin-bottom: 20px; }
+.mode-btn {
+  flex: 1; padding: 10px; border-radius: 8px; font-size: 10px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; text-align: center;
+  cursor: pointer; color: var(--text-sec); transition: all 0.15s; user-select: none;
+}
+.mode-btn.active { background: var(--orange); color: #fff; }
+
+/* ── Format pills ── */
+.format-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.format-pill {
+  padding: 9px 20px; border-radius: 20px; border: 1.5px solid var(--border);
+  background: white; font-family: 'Montserrat', sans-serif; font-size: 11px;
+  font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--text-sec); cursor: pointer; transition: all 0.15s;
+}
+.format-pill.active { background: var(--orange); color: #fff; border-color: var(--orange); }
+.format-pill:hover:not(.active) { border-color: var(--peach); background: var(--peach-light); }
+
+/* ── Inputs ── */
+.input-grid          { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.input-grid.two-col  { grid-template-columns: 2fr 1fr; }
+.field label {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 6px;
+}
+.field input[type="number"] {
+  width: 100%; background: var(--bg); border: 1.5px solid var(--border);
+  border-radius: 9px; padding: 11px 14px; font-size: 20px; font-weight: 700;
+  font-family: 'Montserrat', sans-serif; color: var(--text); outline: none;
+  -moz-appearance: textfield;
+}
+.field input[type="number"]::-webkit-outer-spin-button,
+.field input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+.field input[type="number"]:focus { border-color: var(--peach); }
+.poids-info {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 9px; padding: 12px 16px; font-size: 13px; color: var(--text-sec);
+}
+
+/* ── Results ── */
+.result-wrapper { background: var(--peach-light); border-radius: 14px; border: 1px solid var(--peach-border); overflow: hidden; }
+.result-header { padding: 16px 22px; border-bottom: 1px solid var(--peach-border); display: flex; justify-content: space-between; align-items: center; }
+.result-recipe-name { font-family: 'Alfa Slab One', serif; font-size: 15px; color: var(--dark); }
+.total-badge {
+  background: var(--orange); color: #fff; font-family: 'Alfa Slab One', serif;
+  font-size: 15px; padding: 7px 18px; border-radius: 20px; white-space: nowrap;
+}
+.result-row {
+  display: flex; align-items: center; padding: 14px 22px;
+  border-bottom: 1px solid rgba(242, 168, 120, 0.2); background: #fff; gap: 12px;
+}
+.result-row:last-child { border-bottom: none; }
+.r-name   { font-size: 15px; font-weight: 600; flex: 1; }
+.r-pct    { font-size: 13px; color: var(--text-muted); width: 55px; text-align: center; }
+.r-weight { font-family: 'Alfa Slab One', serif; font-size: 20px; color: var(--text); text-align: right; min-width: 110px; }
+.r-weight.liquid { color: var(--orange); }
+.r-tag {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  background: var(--peach-light); color: var(--orange); border: 1px solid var(--peach-border);
+  padding: 3px 8px; border-radius: 20px; white-space: nowrap;
+}
+.no-result { text-align: center; padding: 32px; color: var(--text-muted); font-size: 14px; }
+
+/* ── Déclinaisons ── */
+.decl-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin-top: 14px; overflow: hidden; }
+.decl-card-header { padding: 14px 20px; background: var(--peach-light); border-bottom: 1px solid var(--peach-border); }
+.decl-card-title  { font-family: 'Alfa Slab One', serif; font-size: 14px; color: var(--dark); }
+.decl-card-sub    { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 12px; color: var(--text-sec); margin-top: 2px; }
+.decl-table { width: 100%; border-collapse: collapse; }
+.decl-table th {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text-muted); text-align: left; padding: 10px 20px; border-bottom: 1px solid var(--border);
+}
+.decl-table td { padding: 12px 20px; font-size: 14px; color: var(--text); border-bottom: 1px solid var(--border); }
+.decl-table tr:last-child td { border-bottom: none; }
+.decl-table .td-poids { font-family: 'Alfa Slab One', serif; font-size: 15px; }
+.decl-table .td-ajout { color: var(--text-sec); }
+
+/* ── Process ── */
+.process-card {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px 24px; margin-top: 14px;
+}
+.process-card-title { font-family: 'Alfa Slab One', serif; font-size: 14px; color: var(--dark); margin-bottom: 14px; }
+.process-row { display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.process-row:last-child { border-bottom: none; }
+.process-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-muted); width: 120px; flex-shrink: 0; padding-top: 1px;
+}
+.process-val { font-size: 13px; font-weight: 500; color: var(--text); line-height: 1.5; }
+
+/* ── Buttons ── */
+.btn-primary {
+  background: var(--orange); color: #fff; border: none; border-radius: 10px;
+  padding: 13px 24px; font-family: 'Montserrat', sans-serif; font-weight: 700;
+  font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+}
+.btn-primary:hover { background: var(--orange-deep); }
+.btn-secondary {
+  background: transparent; color: var(--text-sec); border: 1.5px solid var(--border);
+  border-radius: 10px; padding: 11px 20px; font-family: 'Montserrat', sans-serif;
+  font-weight: 600; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+}
+.btn-secondary:hover { border-color: var(--peach); }
+
+/* ── Modal ── */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(58, 21, 8, 0.55);
+  display: flex; align-items: center; justify-content: center; z-index: 999; padding: 20px;
+}
+.modal {
+  background: #fff; border-radius: 18px; padding: 30px;
+  max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto;
+}
+.modal-title { font-family: 'Alfa Slab One', serif; font-size: 22px; color: var(--dark); margin-bottom: 4px; }
+.modal-sub   { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px; color: var(--text-sec); margin-bottom: 22px; }
+.modal label {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 5px;
+}
+.modal input[type="text"],
+.modal input[type="number"],
+.modal textarea {
+  width: 100%; border: 1.5px solid var(--border); border-radius: 9px;
+  padding: 11px 14px; font-family: 'Montserrat', sans-serif; font-size: 14px;
+  font-weight: 500; color: var(--text); background: var(--bg); outline: none; margin-bottom: 14px;
+}
+.modal textarea { resize: vertical; min-height: 60px; }
+.modal input:focus, .modal textarea:focus { border-color: var(--peach); }
+.modal input[type="number"] { -moz-appearance: textfield; }
+.modal input[type="number"]::-webkit-outer-spin-button,
+.modal input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+.icon-grid { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.icon-opt {
+  width: 40px; height: 40px; border-radius: 9px; border: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+  cursor: pointer; transition: all 0.12s;
+}
+.icon-opt.selected { background: var(--peach-light); border-color: var(--peach); }
+
+.modal-divider { border: none; border-top: 1px solid var(--border); margin: 18px 0; }
+.ingr-hint { font-size: 10px; color: var(--text-muted); font-weight: 500; margin-bottom: 12px; }
+
+.ingr-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
+.ingr-row input { margin-bottom: 0 !important; }
+.ingr-name-in { flex: 2; }
+.ingr-pct-in  { flex: 1; }
+.ingr-del {
+  background: none; border: 1.5px solid var(--border); border-radius: 8px;
+  width: 38px; height: 42px; cursor: pointer; color: var(--text-muted); font-size: 18px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.ingr-del:hover { border-color: #E24B4A; color: #E24B4A; }
+
+.add-ingr-btn {
+  background: var(--peach-light); border: 1.5px dashed var(--peach); border-radius: 9px;
+  padding: 10px 16px; font-size: 12px; font-weight: 700; font-family: 'Montserrat', sans-serif;
+  color: var(--text-sec); cursor: pointer; width: 100%; margin-bottom: 6px;
+}
+.add-ingr-btn:hover { border-color: var(--orange); color: var(--orange); }
+
+.collapsible-toggle {
+  background: none; border: none; font-family: 'Montserrat', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-sec); cursor: pointer; display: flex; align-items: center; gap: 6px;
+  padding: 0; margin-bottom: 14px;
+}
+.collapsible-toggle:hover { color: var(--orange); }
+
+.format-modal-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
+.format-modal-row input { margin-bottom: 0 !important; }
+
+.modal-error {
+  background: #FEF2F2; border: 1px solid #FECACA;
+  border-radius: 9px; padding: 10px 14px; font-size: 13px; color: #991B1B; margin-bottom: 14px;
+}
+.modal-actions { display: flex; gap: 10px; }
+
+/* ── Sans-gluten badge ── */
+.sg-badge {
+  display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; background: #DCFCE7; color: #166534;
+  border: 1px solid #BBF7D0; padding: 2px 8px; border-radius: 20px;
+  margin-left: 6px; vertical-align: middle;
+}
